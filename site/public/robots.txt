@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://markers.tapetownstudio.com/sitemap.xml

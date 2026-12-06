@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mix Notes to DAW Markers Converter | Tapetown Studio</title>
+<meta name="description" content="Free browser-local converter turning plain-text mix revision notes into Standard MIDI (.mid) markers for Pro Tools, Logic Pro, Cubase, Ableton Live, and Studio One, REAPER marker/region CSV, Audacity labels, and Markdown checklists.">
+<link rel="canonical" href="https://markers.tapetownstudio.com/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tapetown Studio">
+<meta property="og:title" content="Mix Notes to DAW Markers Converter">
+<meta property="og:description" content="Paste messy mix revision emails or WhatsApp notes and download markers for Pro Tools, REAPER, Logic Pro, Cubase, Ableton Live, Studio One, and Audacity. Runs 100% in your browser.">
+<meta property="og:url" content="https://markers.tapetownstudio.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mix Notes to DAW Markers Converter | Tapetown Studio">
+<meta name="twitter:description" content="Convert plain-text mix revision notes to Pro Tools MIDI markers, REAPER CSV regions, Audacity labels, and checklists directly in your browser. Zero uploads.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.tapetownstudio.com/#organization",
+      "name": "Tapetown Studio",
+      "alternateName": ["Tapetown", "TapeTown"],
+      "url": "https://www.tapetownstudio.com/",
+      "logo": "https://static.wixstatic.com/media/e386b1_4312bd4026a142abb2116891d058d692~mv2.png",
+      "description": "Independent mixing, mastering, and live recording studio in Denmark with a mix studio in central Aarhus, a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park opening in 2027.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Aarhus",
+        "addressCountry": "DK"
+      },
+      "sameAs": [
+        "https://www.youtube.com/@Tapetown",
+        "https://www.instagram.com/_tapetown_/",
+        "https://www.facebook.com/Tapetown/",
+        "https://www.discogs.com/label/1115952-Tapetown-Studio",
+        "https://www.wikidata.org/wiki/Q141609879",
+        "https://musicbrainz.org/place/3ca874cb-f20a-45b9-a1b9-62f84a5beb29",
+        "https://github.com/tapetown-audio"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tapetownstudio.com/#rasmus-bredvig",
+      "name": "Rasmus Bredvig",
+      "jobTitle": "Producer and mixing engineer",
+      "url": "https://www.tapetownstudio.com/rasmus-bredvig",
+      "sameAs": [
+        "https://orcid.org/0009-0009-3449-3097"
+      ],
+      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tapetownstudio.com/#gustav-scheel",
+      "name": "Gustav Scheel",
+      "jobTitle": "Mixing and mastering engineer",
+      "url": "https://www.tapetownstudio.com/gustav-scheel",
+      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://markers.tapetownstudio.com/#app",
+      "name": "Mix Notes to DAW Markers Converter",
+      "url": "https://markers.tapetownstudio.com/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "Requires a modern browser with JavaScript enabled",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free browser-local tool that converts messy plain-text mix revision notes into Standard MIDI marker files (.mid), REAPER marker/region CSVs, Audacity labels, Pro Tools Session Info text tables, and Markdown checklists, plus reverse import from DAW marker exports back to clean checklists.",
+      "featureList": [
+        "Tolerant plain-text mix revision notes parser for emails, WhatsApp threads, and Google Docs",
+        "Point timestamps (0:45, 01:24.5, 00:01:24) and range timestamps (1:24-1:38)",
+        "Standard MIDI File Type 0 (.mid) binary marker export for Pro Tools, Logic Pro, Cubase, Ableton Live, and Studio One",
+        "REAPER Marker and Region CSV export (M1 markers and R1 regions)",
+        "Audacity Labels (.txt) export with 6-decimal second precision",
+        "Pro Tools Session Info tab-delimited text export and import",
+        "Reverse DAW marker import (.mid, REAPER .csv, Audacity .txt, Pro Tools .txt) to Markdown or email checklists",
+        "Zero-upload, zero-account, zero-tracking local browser execution"
+      ],
+      "publisher": { "@id": "https://www.tapetownstudio.com/#organization" },
+      "author": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://markers.tapetownstudio.com/#source",
+      "name": "@tapetown-audio/mix-notes-markers",
+      "codeRepository": "https://github.com/tapetown-audio/mix-notes-markers",
+      "programmingLanguage": ["JavaScript", "TypeScript"],
+      "runtimePlatform": ["Browser", "Node.js"],
+      "license": "https://opensource.org/licenses/MIT",
+      "version": "1.0.0",
+      "author": { "@id": "https://www.tapetownstudio.com/#organization" },
+      "maintainer": [
+        { "@id": "https://www.tapetownstudio.com/#rasmus-bredvig" },
+        { "@id": "https://www.tapetownstudio.com/#gustav-scheel" }
+      ],
+      "targetProduct": { "@id": "https://markers.tapetownstudio.com/#app" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://markers.tapetownstudio.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I import mix notes as markers in Pro Tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Download the Standard MIDI (.mid) file from this tool, then open Pro Tools and choose File > Import > MIDI. Select Import to Session Start, uncheck Import Tempo Map if your session already has a tempo track (or leave it checked for a free-time 120 BPM timeline), and keep Import Markers / Memory Locations checked."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my mix notes or DAW marker files uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Parsing, MIDI binary encoding, CSV/text formatting, and reverse DAW file decoding all run locally inside your browser. Your notes never leave your computer, and no accounts, cookies, or analytics scripts are loaded."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the MIDI export default to 120 BPM and 480 PPQN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 120 BPM (2 beats per second) and 480 pulses per quarter note, one second equals exactly 960 MIDI ticks (about 1 millisecond accuracy). That lets Standard MIDI 0xFF 0x06 marker events land on exact wall-clock seconds across Pro Tools, Logic Pro, Cubase, Ableton Live, and Studio One."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are range timestamps like 1:24-1:38 handled in REAPER vs Pro Tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In REAPER CSV export, single timestamps become Markers (M1, M2) and start-end ranges become true Regions (R1, R2) with Start, End, and Length columns. In Audacity Labels, ranges keep both start and end seconds. In Standard MIDI (.mid), you can choose between including the span in the marker label, writing separate [START] and [END] markers, or exporting only the start marker."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert exported DAW markers back into a client checklist?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Switch to the DAW Export to Checklist tab and drop a Standard MIDI (.mid) file, REAPER marker/region CSV, Audacity Labels .txt, or Pro Tools Session Info .txt file. The tool parses every marker back into a copyable Markdown or plain-text checklist and also lets you convert between DAW formats."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there an open-source package or command-line tool?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The core parser, binary MIDI encoder/decoder, DAW exporters, and CLI are published under the MIT License as @tapetown-audio/mix-notes-markers on GitHub."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">skip to the content</a>
+<div class="page">
+<div class="wrap">
+
+<header class="site-head">
+  <div>
+    <a class="site-name" href="/">Mix Notes to DAW Markers</a>
+    <div class="tagline">browser-local revision notes to MIDI, REAPER, Audacity, and Pro Tools markers</div>
+  </div>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#content">converter</a>
+    <a href="#daw-guide">daw import</a>
+    <a href="#writing-guide">note format</a>
+    <a href="#faq">faq</a>
+  </nav>
+</header>
+
+<main id="content">
+<section class="block lead" aria-labelledby="tool-heading">
+  <h1 class="intro" id="tool-heading">Turn messy mix revision notes into DAW timeline markers in seconds.</h1>
+  <p class="sub-intro">Paste client emails, WhatsApp messages, or Google Docs with timestamps like <code>0:45</code>, <code>01:24.5</code>, or <code>1:24-1:38</code>. Export a Standard MIDI file (<code>.mid</code>) for Pro Tools, Logic Pro, Cubase, Ableton Live, and Studio One, plus native REAPER CSV, Audacity labels, and Markdown checklists.</p>
+
+  <div class="controls-row" role="tablist" aria-label="Conversion direction">
+    <span class="controls-label">mode</span>
+    <button type="button" class="mode-btn" id="tab-notes" role="tab" aria-selected="true" aria-controls="panel-notes">Notes to DAW Markers</button>
+    <button type="button" class="mode-btn" id="tab-reverse" role="tab" aria-selected="false" aria-controls="panel-reverse">DAW Export to Checklist</button>
+  </div>
+
+  <!-- TAB 1: NOTES -> DAW MARKERS -->
+  <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes">
+    <div class="input-toolbar">
+      <span class="small muted">Paste revision notes below (updates live)</span>
+      <div class="controls-row" style="margin-bottom:0">
+        <button type="button" class="btn btn-primary" id="load-demo-btn">Load messy band email</button>
+        <button type="button" class="btn" id="clear-notes-btn">Clear</button>
+      </div>
+    </div>
+
+    <textarea
+      id="notes-input"
+      class="notes-textarea"
+      spellcheck="false"
+      aria-label="Mix revision notes input"
+      placeholder="Paste an email, WhatsApp thread, or timestamp list...&#10;&#10;Example:&#10;Chorus 1:&#10;- 0:45 [drums] snare slightly loud on fill&#10;- 1:24-1:38 [vox] lift lead vocal +1dB&#10;- [02:10] bring up backing vocals"
+    ></textarea>
+
+    <details class="options-panel">
+      <summary>Export options (session title, MIDI BPM, start offset, range handling)</summary>
+      <div class="options-grid">
+        <label class="field">
+          <span>Song / session title</span>
+          <input type="text" id="opt-title" value="Mix Notes" maxlength="100">
+        </label>
+        <label class="field">
+          <span>MIDI tempo (BPM)</span>
+          <input type="number" id="opt-bpm" value="120" min="20" max="300" step="0.1">
+        </label>
+        <label class="field">
+          <span>Start offset (seconds)</span>
+          <input type="number" id="opt-offset" value="0" step="0.1">
+        </label>
+        <label class="field">
+          <span>MIDI range mode</span>
+          <select id="opt-range-mode">
+            <option value="label" selected>Label span: (1:24-1:38)</option>
+            <option value="start-end">Separate [START] &amp; [END]</option>
+            <option value="start-only">Start marker only</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Pro Tools sample rate (Hz)</span>
+          <select id="opt-sample-rate">
+            <option value="44100">44100 Hz</option>
+            <option value="48000" selected>48000 Hz</option>
+            <option value="88200">88200 Hz</option>
+            <option value="96000">96000 Hz</option>
+          </select>
+        </label>
+        <label class="field-check">
+          <input type="checkbox" id="opt-ascii">
+          <span>ASCII-only MIDI labels</span>
+        </label>
+        <label class="field-check">
+          <input type="checkbox" id="opt-include-section">
+          <span>Prefix labels with section</span>
+        </label>
+        <label class="field-check">
+          <input type="checkbox" id="opt-sort" checked>
+          <span>Sort chronologically</span>
+        </label>
+      </div>
+    </details>
+  </div>
+
+  <!-- TAB 2: DAW EXPORT -> CHECKLIST -->
+  <div id="panel-reverse" role="tabpanel" aria-labelledby="tab-reverse" hidden>
+    <div class="dropzone" id="reverse-dropzone" tabindex="0" role="region" aria-label="DAW marker file drop area">
+      <div class="dropzone-title">Drop a DAW marker export (.mid, REAPER .csv, Audacity .txt, or Pro Tools .txt)</div>
+      <div class="dropzone-hint">Auto-detects Standard MIDI marker tracks, REAPER Region/Marker Manager CSVs, Audacity label tracks, and Pro Tools Session Info text files.</div>
+      <div class="dropzone-actions">
+        <button type="button" class="btn btn-primary" id="pick-daw-btn">Select marker file</button>
+        <button type="button" class="btn" id="clear-reverse-btn">Clear</button>
+      </div>
+      <input type="file" id="daw-file-input" accept=".mid,.midi,.csv,.txt" hidden>
+    </div>
+
+    <div style="margin-top:12px">
+      <div class="input-toolbar">
+        <span class="small muted">Or paste REAPER CSV / Audacity TXT / Pro Tools Session Info text directly:</span>
+      </div>
+      <textarea
+        id="reverse-paste-input"
+        class="notes-textarea"
+        style="min-height:130px"
+        spellcheck="false"
+        aria-label="Paste DAW marker export text"
+        placeholder="Paste exported REAPER CSV, Audacity labels, or Pro Tools M A R K E R S  L I S T I N G..."
+      ></textarea>
+    </div>
+
+    <div class="status-error" id="reverse-error" hidden></div>
+  </div>
+
+  <p class="privacy-note">Runs 100% locally in your browser. Zero uploads, zero accounts, zero tracking cookies.</p>
+</section>
+
+<!-- LIVE PARSED OUTPUT SECTION -->
+<section class="block" id="output-section" hidden aria-live="polite">
+  <h2 class="label-h" id="output-label">parsed markers</h2>
+
+  <div class="summary-bar">
+    <div class="summary-top">
+      <h3 class="summary-title" id="summary-title">0 markers ready</h3>
+      <div class="summary-stats" id="summary-stats"></div>
+    </div>
+
+    <div class="export-bar">
+      <button type="button" class="btn btn-primary" id="dl-midi-btn">Download .mid (Pro Tools / Logic / Cubase / Ableton / Studio One)</button>
+      <button type="button" class="btn" id="dl-reaper-btn">Download REAPER .csv</button>
+      <button type="button" class="btn" id="dl-audacity-btn">Download Audacity .txt</button>
+      <button type="button" class="btn" id="dl-protools-btn">Download Pro Tools .txt</button>
+      <button type="button" class="btn" id="copy-md-btn">Copy Markdown checklist</button>
+      <button type="button" class="btn" id="dl-md-btn">Download .md</button>
+      <button type="button" class="btn" id="copy-plain-btn">Copy plain-text checklist</button>
+    </div>
+
+    <div class="status-toast" id="status-toast" aria-live="polite"></div>
+  </div>
+
+  <div class="warn-box" id="warnings-box" hidden></div>
+
+  <div class="table-wrap">
+    <table class="markers-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Time</th>
+          <th>Type</th>
+          <th>Section</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody id="markers-tbody"></tbody>
+    </table>
+  </div>
+
+  <details class="skipped-panel" id="skipped-panel" hidden>
+    <summary id="skipped-summary">Skipped non-timestamp lines (0)</summary>
+    <ul class="skipped-list" id="skipped-list"></ul>
+  </details>
+
+  <div class="preview-box" id="checklist-preview-box">
+    <div class="preview-head">
+      <span class="small muted">Markdown checklist preview</span>
+      <button type="button" class="btn" id="toggle-preview-fmt-btn">Show plain-text</button>
+    </div>
+    <pre class="preview-pre" id="checklist-preview"></pre>
+  </div>
+
+  <div class="routing-box">
+    <p class="routing-lead">Need a mixing or mastering engineer on your next record? Send a rough mix to Tapetown Studio for a personal quote (DKK, EUR, or USD):</p>
+    <div class="routing-grid">
+      <div class="routing-card">
+        <div class="routing-name">Rasmus Bredvig</div>
+        <div class="routing-role">Producer and mixing engineer</div>
+        <p class="small">Raw, live, indie rock, post-punk, shoegaze, alternative, and live albums.</p>
+        <div class="routing-links">
+          <a href="https://www.tapetownstudio.com/online-mixing">Online mixing</a>
+          <a href="https://www.tapetownstudio.com/live-recording-mixing">Live album mixing</a>
+          <a href="https://www.tapetownstudio.com/rasmus-bredvig">Profile</a>
+        </div>
+      </div>
+      <div class="routing-card">
+        <div class="routing-name">Gustav Scheel</div>
+        <div class="routing-role">Mixing and mastering engineer</div>
+        <p class="small">Indie folk, Americana, indie pop, alternative mixing, and dynamic mastering.</p>
+        <div class="routing-links">
+          <a href="https://www.tapetownstudio.com/folk-country-mixing">Folk &amp; Americana mixing</a>
+          <a href="https://www.tapetownstudio.com/online-mastering">Online mastering</a>
+          <a href="https://www.tapetownstudio.com/gustav-scheel">Profile</a>
+        </div>
+      </div>
+    </div>
+    <p class="small muted">Every project is quoted individually after hearing a rough mix. Mastering is handled in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering.</p>
+  </div>
+</section>
+
+<section class="block prose" id="daw-guide">
+  <h2 class="label-h">guide 01</h2>
+  <h2>How to import mix notes as markers in Pro Tools, REAPER, Logic Pro, and Cubase</h2>
+  <p>Export the Standard MIDI file (<code>.mid</code>) for Pro Tools, Logic Pro, Cubase, Ableton Live, or Studio One, or export native <code>.csv</code> for REAPER and <code>.txt</code> for Audacity. At the default 120 BPM and 480 PPQN, every MIDI marker lands at exact wall-clock seconds (960 ticks per second).</p>
+
+  <ul class="dash">
+    <li><strong>Pro Tools:</strong> Go to <code>File &gt; Import &gt; MIDI</code>, pick your <code>.mid</code> file, set destination to <code>New Track</code> (you can delete the empty MIDI track afterward), choose <code>Session Start</code>, keep <code>Import Markers / Memory Locations</code> checked, and uncheck <code>Import Tempo Map</code> if your mix session already has a tempo track (or match the session BPM in Export options first). If your song audio starts after a 2-bar count-in, add that offset in seconds under Export options.</li>
+    <li><strong>REAPER:</strong> Download the native REAPER <code>.csv</code> file. Open <code>View &gt; Region/Marker Manager</code>, right-click inside the list, and choose <code>Import regions/markers (replace existing)</code> or <code>Import regions/markers (merge with existing)</code>. Single timestamps import as <code>M1</code> markers and ranges like <code>1:24-1:38</code> import as <code>R1</code> regions.</li>
+    <li><strong>Logic Pro:</strong> Go to <code>File &gt; Import &gt; MIDI File</code> (or drag the <code>.mid</code> file onto an empty spot in the Tracks area) and confirm importing tempo/marker information when prompted. Markers appear immediately in the Global Marker Track.</li>
+    <li><strong>Cubase / Nuendo:</strong> Choose <code>File &gt; Import &gt; MIDI File</code> into an existing project (or enable <code>Import Markers</code> in <code>Preferences &gt; MIDI &gt; MIDI File</code>). Every <code>0xFF 0x06</code> event populates the Marker Track.</li>
+    <li><strong>Ableton Live &amp; Studio One:</strong> In Studio One, drag the <code>.mid</code> file into the song timeline or use <code>Song &gt; Import File</code> to populate the Marker Track. In Ableton Live, drag the <code>.mid</code> clip into Arrangement View at <code>0:00</code> to read embedded marker points alongside your mix bounce.</li>
+    <li><strong>Audacity:</strong> Download the Audacity <code>.txt</code> file and go to <code>File &gt; Import &gt; Labels</code>. Point notes import as point labels and ranges import as region labels with 6-decimal second precision.</li>
+  </ul>
+</section>
+
+<section class="block prose" id="writing-guide">
+  <h2 class="label-h">guide 02</h2>
+  <h2>How to write mix revision notes so nothing gets missed</h2>
+  <p>Put one note per line starting with the timestamp from your rough mix bounce (for example <code>01:24</code> or <code>1:24-1:38</code>). Plain descriptions of what feels too loud, too quiet, harsh, or buried work faster than guessing plugin settings.</p>
+  <ul class="dash">
+    <li><strong>Reference the same bounce:</strong> Make sure every band member writes timestamps against the same mix file version so <code>01:24</code> means the same downbeat for everyone.</li>
+    <li><strong>Use ranges for sections and passes:</strong> Write <code>1:24-1:38</code> when a change applies across a full chorus or guitar solo. REAPER imports ranges directly as Regions, and MIDI markers preserve the span in the label.</li>
+    <li><strong>Optional tags speed up mix passes:</strong> Adding short tags like <code>[vox]</code>, <code>[drums]</code>, <code>[bass]</code>, <code>[gtr]</code>, or <code>[edit]</code> lets an engineer tackle all vocal rides or drum tweaks in one focused pass.</li>
+    <li><strong>Keep conversation in the same email if needed:</strong> Greetings, general reactions, and sign-offs without timestamps are skipped automatically and listed under Skipped lines so you can verify nothing got dropped.</li>
+  </ul>
+</section>
+
+<section class="block prose" id="faq">
+  <h2 class="label-h">questions</h2>
+  <h2>Frequently asked questions</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3 class="faq-q">Are my revision notes or DAW marker files uploaded anywhere?</h3>
+      <p class="faq-a">No. Every line parse, binary MIDI encode, CSV build, and reverse DAW file decode runs inside your browser. No files or text are sent to a server, and the site loads zero cookies or analytics scripts.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Why does Pro Tools import MIDI markers accurately without a CSV importer?</h3>
+      <p class="faq-a">Pro Tools does not include a built-in plain-text or CSV marker importer, yet it reads Standard MIDI File Marker Meta-Events (<code>0xFF 0x06</code>) natively via <code>File &gt; Import &gt; MIDI</code>. By writing an SMF Type 0 file at 120 BPM and 480 PPQN (960 ticks per second), markers land on the right second cleanly.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">What if my mix session starts after bar 1 or has a different tempo?</h3>
+      <p class="faq-a">Open Export options and set Start offset (in seconds) if your bounce starts later than <code>00:00</code> in your DAW session. If your DAW session uses a fixed tempo other than 120 BPM and you want to uncheck Import Tempo Map, enter your session BPM under MIDI tempo so ticks align to your session's exact wall-clock seconds.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Does this work for long live albums over one hour?</h3>
+      <p class="faq-a">Yes. The parser supports <code>H:MM:SS</code> and <code>HH:MM:SS.sss</code> timestamps (for example <code>1:12:45.250</code>), and the MIDI VLQ encoder handles multi-hour tick deltas up to 28-bit SMF limits.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Can I convert markers from one DAW to another?</h3>
+      <p class="faq-a">Yes. Open the DAW Export to Checklist tab, drop a Pro Tools Session Info <code>.txt</code>, REAPER <code>.csv</code>, Audacity <code>.txt</code>, or <code>.mid</code> file, and use the download bar to export directly to any other supported DAW format or a clean client checklist.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Can I use the parser or CLI in my own studio workflow?</h3>
+      <p class="faq-a">Yes. The zero-dependency ESM/TypeScript library and CLI are MIT-licensed under <a href="https://github.com/tapetown-audio/mix-notes-markers">github.com/tapetown-audio/mix-notes-markers</a> (<code>@tapetown-audio/mix-notes-markers</code>).</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-links">
+    <a href="https://www.tapetownstudio.com/">Tapetown Studio</a>
+    <a href="https://www.tapetownstudio.com/online-mixing">Online mixing</a>
+    <a href="https://www.tapetownstudio.com/online-mastering">Online mastering</a>
+    <a href="https://prep.tapetownstudio.com/">Multitrack Pre-Flight</a>
+    <a href="https://sessions.tapetownstudio.com/">Sessions</a>
+    <a href="https://indielabels.tapetownstudio.com/">Indie Label Directory</a>
+    <a href="https://vinylpressing.tapetownstudio.com/">Vinyl Pressing Directory</a>
+    <a href="https://cassetteduplication.tapetownstudio.com/">Cassette Duplication Directory</a>
+    <a href="https://github.com/tapetown-audio/mix-notes-markers">GitHub (MIT)</a>
+    <a href="https://thereserve.dk/">The Reserve (2027)</a>
+  </div>
+  <p>Made by <a href="https://www.tapetownstudio.com/">Tapetown Studio</a>: mix studio in central Aarhus (open and operating), recording studio on Djursland, and building <a href="https://thereserve.dk/">The Reserve</a> at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.</p>
+</footer>
+
+</div>
+</div>
+</body>
+</html>

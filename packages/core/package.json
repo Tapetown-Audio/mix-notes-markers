@@ -1,0 +1,62 @@
+{
+  "name": "@tapetown-audio/mix-notes-markers",
+  "version": "1.0.0",
+  "description": "Zero-dependency plain-text mix revision notes to DAW markers converter (MIDI .mid for Pro Tools, Logic, Cubase, Ableton, Studio One; REAPER CSV; Audacity Labels; Pro Tools Session Info; Markdown checklists).",
+  "license": "MIT",
+  "author": {
+    "name": "Tapetown Studio (Rasmus Bredvig & Gustav Scheel)",
+    "url": "https://www.tapetownstudio.com/"
+  },
+  "contributors": [
+    {
+      "name": "Rasmus Bredvig",
+      "url": "https://www.tapetownstudio.com/rasmus-bredvig"
+    },
+    {
+      "name": "Gustav Scheel",
+      "url": "https://www.tapetownstudio.com/gustav-scheel"
+    }
+  ],
+  "homepage": "https://markers.tapetownstudio.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tapetown-audio/mix-notes-markers.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "bin": {
+    "mix-notes-markers": "./bin/mix-notes-markers.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src/",
+    "bin/"
+  ],
+  "scripts": {
+    "test": "node --test test/mix-notes-markers.test.js"
+  },
+  "keywords": [
+    "audio-engineering",
+    "mixing",
+    "mastering",
+    "daw",
+    "markers",
+    "midi",
+    "pro-tools",
+    "reaper",
+    "logic-pro",
+    "cubase",
+    "ableton",
+    "studio-one",
+    "audacity",
+    "mix-notes",
+    "tapetown-studio"
+  ]
+}
