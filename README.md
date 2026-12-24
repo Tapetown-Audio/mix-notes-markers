@@ -1,5 +1,7 @@
 # mix-notes-markers (`@tapetown-audio/mix-notes-markers`)
 
+Mix Notes to Markers takes mix notes with timestamps and turns them into markers for Pro Tools, REAPER, Logic Pro, Cubase, Studio One (now Fender Studio Pro) and Audacity, plus a checklist you can tick off. Use it at [markers.tapetownstudio.com](https://markers.tapetownstudio.com/).
+
 Zero-dependency plain-text mix revision notes to DAW markers converter by [Tapetown Studio](https://www.tapetownstudio.com/) in Aarhus, Denmark.
 
 - **Web App:** `https://markers.tapetownstudio.com/` (browser-local, zero uploads, zero accounts, zero tracking)
@@ -16,7 +18,7 @@ Bands send mix revision notes in emails, WhatsApp threads, and Google Docs (`0:4
 
 | Direction | Format | DAW Compatibility |
 | :--- | :--- | :--- |
-| Export & Import | **Standard MIDI File (`.mid`)** (`0xFF 0x51` tempo + `0xFF 0x06` markers, SMF Type 0) | Pro Tools (`File > Import > MIDI`), Logic Pro, Cubase, Ableton Live, Studio One |
+| Export & Import | **Standard MIDI File (`.mid`)** (`0xFF 0x51` tempo + `0xFF 0x06` markers, SMF Type 0) | Pro Tools (`File > Import > MIDI`), Logic Pro, Cubase, Studio One / Fender Studio Pro |
 | Export & Import | **REAPER CSV (`.csv`)** (`#,Name,Start,End,Length,Color`) | REAPER (`Region/Marker Manager -> Import`; single times as `M1` markers, ranges as `R1` regions) |
 | Export & Import | **Audacity Labels (`.txt`)** (`start\tend\tlabel`, 6 decimal places) | Audacity (`File > Import > Labels`) |
 | Export & Import | **Pro Tools Session Info (`.txt`)** (`M A R K E R S  L I S T I N G`) | Pro Tools (`File > Export > Session Info as Text`, supports Min:Sec, SMPTE, and Bars\|Beats sample fallback) |
@@ -55,17 +57,20 @@ console.log(imported.markers);
 ## Quick Start (CLI)
 
 ```sh
+# Not on npm: clone it and run it with Node.js 18+
+git clone https://github.com/Tapetown-Audio/mix-notes-markers.git
+
 # Convert plain-text notes to a Standard MIDI marker file for Pro Tools / Logic / Cubase
-npx @tapetown-audio/mix-notes-markers notes.txt -f midi -o song-markers.mid
+node mix-notes-markers/packages/core/bin/mix-notes-markers.mjs notes.txt -f midi -o song-markers.mid
 
 # Convert notes to REAPER Marker/Region CSV
-npx @tapetown-audio/mix-notes-markers notes.txt -f reaper -o song-markers.csv
+node mix-notes-markers/packages/core/bin/mix-notes-markers.mjs notes.txt -f reaper -o song-markers.csv
 
 # Convert an exported Pro Tools Session Info text file back to a Markdown checklist
-npx @tapetown-audio/mix-notes-markers session-info.txt -f markdown -o checklist.md
+node mix-notes-markers/packages/core/bin/mix-notes-markers.mjs session-info.txt -f markdown -o checklist.md
 
 # Pipe from stdin to JSON
-cat notes.txt | npx @tapetown-audio/mix-notes-markers -f json
+cat notes.txt | node mix-notes-markers/packages/core/bin/mix-notes-markers.mjs -f json
 ```
 
 ## Local Development & Tests
