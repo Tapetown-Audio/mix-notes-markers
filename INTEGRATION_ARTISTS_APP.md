@@ -2,7 +2,7 @@
 
 `@tapetown-audio/mix-notes-markers` is a zero-dependency ES module with complete TypeScript definitions (`packages/core/src/index.d.ts`). It runs locally in the browser or on a Cloudflare Worker/Node backend with zero external packages.
 
-`artists.tapetownstudio.com` already collects time-coded mix revision notes and exports Pro Tools markers. Dropping in `@tapetown-audio/mix-notes-markers` upgrades that export to one-click **Pro Tools / Logic Pro / Cubase / Ableton Live / Studio One (`.mid`)**, **REAPER Marker/Region CSV (`.csv`)**, **Audacity Labels (`.txt`)**, **Pro Tools Session Info (`.txt`)**, and **bulk paste import** (when an artist pastes a long email or WhatsApp list instead of clicking timestamps one by one).
+`artists.tapetownstudio.com` already collects time-coded mix revision notes and exports Pro Tools markers. Dropping in `@tapetown-audio/mix-notes-markers` upgrades that export to one-click **Pro Tools / Logic Pro / Cubase / Studio One (`.mid`)**, **REAPER Marker/Region CSV (`.csv`)**, **Audacity Labels (`.txt`)**, **Pro Tools Session Info (`.txt`)**, and **bulk paste import** (when an artist pastes a long email or WhatsApp list instead of clicking timestamps one by one).
 
 ---
 

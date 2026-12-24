@@ -1,7 +1,7 @@
 {
   "name": "@tapetown-audio/mix-notes-markers",
   "version": "1.0.0",
-  "description": "Zero-dependency plain-text mix revision notes to DAW markers converter (MIDI .mid for Pro Tools, Logic, Cubase, Ableton, Studio One; REAPER CSV; Audacity Labels; Pro Tools Session Info; Markdown checklists).",
+  "description": "Zero-dependency plain-text mix revision notes to DAW markers converter (MIDI .mid for Pro Tools, Logic, Cubase, Studio One; REAPER CSV; Audacity Labels; Pro Tools Session Info; Markdown checklists).",
   "license": "MIT",
   "author": {
     "name": "Tapetown Studio (Rasmus Bredvig & Gustav Scheel)",
@@ -53,7 +53,6 @@
     "reaper",
     "logic-pro",
     "cubase",
-    "ableton",
     "studio-one",
     "audacity",
     "mix-notes",

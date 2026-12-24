@@ -3,7 +3,7 @@
  * focused on DAW timeline markers (Meta Event 0xFF 0x06) and tempo maps (0xFF 0x51).
  *
  * Compatible with Pro Tools (File > Import > MIDI), Logic Pro, Cubase,
- * Ableton Live, Studio One, and REAPER.
+ * Studio One, and REAPER. Ableton Live has no marker import that we know of.
  */
 
 import {

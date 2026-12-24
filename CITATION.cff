@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or reference its documentation, please cite it using this metadata."
 title: "mix-notes-markers: Universal Plain-Text Mix Revision Notes to DAW Markers Converter"
-abstract: "Zero-dependency browser-local web app, TypeScript/ESM library, and CLI that parses messy plain-text mix revision notes into Standard MIDI (.mid) markers for Pro Tools, Logic Pro, Cubase, Ableton Live, and Studio One, REAPER marker/region CSVs, Audacity labels, Pro Tools Session Info text tables, and Markdown checklists, with full bidirectional DAW marker import."
+abstract: "Zero-dependency browser-local web app, TypeScript/ESM library, and CLI that parses messy plain-text mix revision notes into Standard MIDI (.mid) markers for Pro Tools, Logic Pro, Cubase, and Studio One, REAPER marker/region CSVs, Audacity labels, Pro Tools Session Info text tables, and Markdown checklists, with full bidirectional DAW marker import."
 type: software
 authors:
   - family-names: "Bredvig"
@@ -33,7 +33,6 @@ keywords:
   - "reaper"
   - "logic-pro"
   - "cubase"
-  - "ableton"
   - "studio-one"
   - "audacity"
   - "tapetown-studio"
